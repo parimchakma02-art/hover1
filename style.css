@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0f0f0f;
+    font-family: "Barlow Condensed", sans-serif;
+}
+
+.team {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 2rem;
+}
+
+.profile-images {
+    display: flex;
+    flex-wrap: wrap; /* wrap on small screens */
+    gap: 10px;
+    justify-content: center;
+}
+
+.img {
+    width: clamp(50px, 10vw, 70px); /* responsive width */
+    height: clamp(50px, 10vw, 70px); /* responsive height */
+    padding: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.profile-names {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    height: clamp(10rem, 30vh, 20rem); /* responsive height */
+    overflow: hidden;
+}
+
+.name {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+}
+
+.name.default h1 {
+    color: #e3e3bd;
+}
+
+.name h1 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(3rem, 15vw, 18rem); /* responsive font size */
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #bf1515;
+    line-height: 1;
+}
+
+.letter {
+    display: inline-block;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
+/* Optional: scale up images slightly on hover for responsiveness */
+.img:hover {
+    transform: scale(1.3);
+    transition: transform 0.35s ease;
+}
+
+/* Media Queries for very small screens */
+@media (max-width: 480px) {
+    .team {
+        gap: 1.5rem;
+    }
+
+    .profile-images {
+        gap: 8px;
+    }
+
+    .img {
+        width: clamp(40px, 15vw, 60px);
+        height: clamp(40px, 15vw, 60px);
+    }
+
+    .name h1 {
+        font-size: clamp(2rem, 20vw, 10rem);
+    }
+}
